@@ -1,0 +1,6 @@
+lab core session fm-hclab-names-1224934-29048 ready (server pid 1225024)
+lab session: fm-hclab-names-1224934-29048  hc: hc 0.1.23
+== S1 named spawn
+address=t1 name=<none> task=fm-alpha7
+not ok - S1 got: address=t1 name=<none> task=fm-alpha7
+teardown rc=1

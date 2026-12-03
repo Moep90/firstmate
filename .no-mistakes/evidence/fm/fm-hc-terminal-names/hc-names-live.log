@@ -1,0 +1,20 @@
+lab core session fm-hclab-names-1221686-14101 ready (server pid 1221776)
+lab session: fm-hclab-names-1221686-14101  hc: hc 0.1.23
+== S1 named spawn
+address=t1 name=fm-alpha7 task=fm-alpha7
+ok - S1: terminal named fm-alpha7
+== S2 sanitized + truncated name
+address=t2 name=fm-feature-x_with-spaces-and-a-v task=fm-Feature.X_with spaces-and-a-very-long-id-123
+ok - S2: name 'fm-feature-x_with-spaces-and-a-v' (len 32) obeys hc charset/length
+== S3 name held by foreign terminal -> unnamed fallback
+address=t4 name=<none> task=fm-beta3
+ok - S3: spawn succeeded unnamed (t4) while foreign home holds name
+== S4 duplicate task in same home still refused
+rc=1 out=error: hc terminal for fm-alpha7 already exists in session 'fm-hclab-names-1221686-14101'
+ok - S4: duplicate refused, no extra terminal
+--- hc ls (table) ---
+{"hidden_finished":0,"terminals":[{"address":"t1","agent":"bash","cwd":"/tmp/fm-hc-names-live.BrbNgt/work","name":"fm-alpha7","state":"live","turn":0},{"address":"t2","agent":"bash","cwd":"/tmp/fm-hc-names-live.BrbNgt/work","name":"fm-feature-x_with-spaces-and-a-v","state":"live","turn":0},{"address":"t3","agent":"bash","cwd":"/tmp/fm-hc-names-live.BrbNgt/work","name":"fm-beta3","state":"live","turn":0},{"address":"t4","agent":"bash","cwd":"/tmp/fm-hc-names-live.BrbNgt/work","state":"live","turn":0}]}
+---
+ok - cleanup kills ok
+FM_TEST_COMPLETE
+teardown rc=0
