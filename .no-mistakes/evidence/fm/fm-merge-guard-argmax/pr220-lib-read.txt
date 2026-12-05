@@ -1,0 +1,11 @@
+== BASE 0ab4797 ==
+head=fba1d42fc2309cdc64ad742e2c1411cf35b34bd7 base=main rollup_entries=239 rollup_bytes=71244
+required_read_rc=0 required=[{"context":"ci","app_id":15368}]
+producers_read_rc=0 producers_count=239 producers_bytes=839757
+required_checks_missing_rc=1 missing=[]
+=> guard would refuse: the GitHub pull request check rollup could not be read
+== FIX 89f0358 ==
+head=fba1d42fc2309cdc64ad742e2c1411cf35b34bd7 base=main rollup_entries=239 rollup_bytes=71244
+required_read_rc=0 required=[{"context":"ci","app_id":15368}]
+producers_read_rc=0 producers_count=239 producers_bytes=14968
+required_checks_missing_rc=0 missing=[]

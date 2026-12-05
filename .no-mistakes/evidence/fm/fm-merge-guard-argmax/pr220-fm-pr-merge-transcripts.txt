@@ -1,0 +1,28 @@
+# real bin/fm-pr-merge.sh on kadet-hub/recipes#220 (239 checks), lab FM_HOME, read-only gh guard intercepting 'gh pr merge'
+
+## base
+$SCRATCH/base.err:WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+$SCRATCH/base.err:error: refusing to merge https://github.com/kadet-hub/recipes/pull/220
+$SCRATCH/base.err:  - the GitHub pull request check rollup could not be read
+$SCRATCH/base.out:armed: state/task-x1.check.sh
+
+## fix
+$SCRATCH/fix.err:verified: https://github.com/kadet-hub/recipes/pull/220 is open and mergeable, with every unwaived required check reported and every unwaived check green at head fba1d42fc2309cdc64ad742e2c1411cf35b34bd7
+$SCRATCH/fix.err:error: the merge command's own output follows, quoted; it is the forge CLI's report, not this script's verdict:
+$SCRATCH/fix.err:error: > (intercepted: gh pr merge 220 --repo kadet-hub/recipes --match-head-commit fba1d42fc2309cdc64ad742e2c1411cf35b34bd7 --squash)
+$SCRATCH/fix.err:error: GitHub merge outcome was not successful: state=OPEN, merged=false, isInMergeQueue=false
+$SCRATCH/fix.out:armed: state/task-x1.check.sh
+
+## wrong-app
+$SCRATCH/wrong-app.err:WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+$SCRATCH/wrong-app.err:error: refusing to merge https://github.com/kadet-hub/recipes/pull/220
+$SCRATCH/wrong-app.err:  - required check 'ci' has not reported at head fba1d42fc2309cdc64ad742e2c1411cf35b34bd7
+$SCRATCH/wrong-app.err:error: these required checks have not reported: ci
+$SCRATCH/wrong-app.out:armed: state/task-x1.check.sh
+
+## drop
+$SCRATCH/drop.out:armed: state/task-x1.check.sh
+$SCRATCH/drop.err:WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+$SCRATCH/drop.err:error: refusing to merge https://github.com/kadet-hub/recipes/pull/220
+$SCRATCH/drop.err:  - required check 'ci' has not reported at head fba1d42fc2309cdc64ad742e2c1411cf35b34bd7
+$SCRATCH/drop.err:error: these required checks have not reported: ci
