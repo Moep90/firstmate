@@ -1,0 +1,22 @@
+## data/lock-ship/brief.md: rules 7-9 region
+83:8. Never start a shell command with `cd`, and never run a search whose path depends on the current directory.
+84-   Use absolute paths, `git -C <abs>`, or a `( cd <abs> && ... )` subshell.
+85-   Pass this rule to every sub-agent you launch.
+86-9. If git fails because `index.lock` exists, wait a few seconds and retry the command.
+index.lock mentions: 1
+## data/lock-scout/brief.md: rules 7-9 region
+71:8. Never start a shell command with `cd`, and never run a search whose path depends on the current directory.
+72-   Use absolute paths, `git -C <abs>`, or a `( cd <abs> && ... )` subshell.
+73-   Pass this rule to every sub-agent you launch.
+74-9. If git fails because `index.lock` exists, wait a few seconds and retry the command.
+index.lock mentions: 1
+## data/lock-ship-old/brief.md: rules 7-9 region
+83:8. Never start a shell command with `cd`, and never run a search whose path depends on the current directory.
+84-   Use absolute paths, `git -C <abs>`, or a `( cd <abs> && ... )` subshell.
+85-   Pass this rule to every sub-agent you launch.
+86-
+index.lock mentions: 0
+$LAB/data/lock-scout/brief.md:9. If git fails because `index.lock` exists, wait a few seconds and retry the command.
+$LAB/data/lock-scout/brief.md-   Never delete the lock file while another process may still hold it.
+$LAB/data/lock-ship/brief.md:9. If git fails because `index.lock` exists, wait a few seconds and retry the command.
+$LAB/data/lock-ship/brief.md-   Never delete the lock file while another process may still hold it.

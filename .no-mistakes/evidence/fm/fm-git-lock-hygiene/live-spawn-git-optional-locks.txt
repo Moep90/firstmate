@@ -1,0 +1,34 @@
+# Live tmux-backend secondmate spawns in a disposable lab FM_HOME on a private fm-lab tmux server.
+# The tmux server and pane shells run with GIT_OPTIONAL_LOCKS unset and no shell profile, so the value can come only from firstmate.
+# sm-new = bin/fm-spawn.sh at target commit 43770053; sm-old = same script extracted from base commit 5091e530.
+## launching shell
+echo ambient=${GIT_OPTIONAL_LOCKS-unset}; bin/fm-spawn.sh sm-new /tmp/fm-lab-sm.mLCtui --harness 'bash /tmp/fm-lab.8a09Ag/probe-new.sh' --secondmate; echo spawn-new-exit=$?; /tmp/fm-lab.8a09Ag/base/bi
+n/fm-spawn.sh sm-old /tmp/fm-lab-sm.Sr8Uck --harness 'bash /tmp/fm-lab.8a09Ag/probe-old.sh' --secondmate; echo spawn-old-exit=$?
+bash-5.3$ echo ambient=${GIT_OPTIONAL_LOCKS-unset}; bin/fm-spawn.sh sm-new /tmp/fm-lab-sm.mLCtui --harness 'bash /tmp/fm-lab.8a09Ag/probe-new.sh' --secondmate; echo spawn-new-exit=$?; /tmp/fm-lab.8a09
+Ag/base/bin/fm-spawn.sh sm-old /tmp/fm-lab-sm.Sr8Uck --harness 'bash /tmp/fm-lab.8a09Ag/probe-old.sh' --secondmate; echo spawn-old-exit=$?
+ambient=unset
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-lab.8a09Ag
+warning: secondmate sm-new sync skipped before launch: primary default-branch commit cannot be resolved
+spawned sm-new harness=bash kind=secondmate mode=secondmate yolo=off window=primary:fm-sm-new worktree=/tmp/fm-lab-sm.mLCtui
+spawn-new-exit=0
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-lab.8a09Ag
+warning: secondmate sm-old sync skipped before launch: primary default-branch commit cannot be resolved
+spawned sm-old harness=bash kind=secondmate mode=secondmate yolo=off window=primary:fm-sm-old worktree=/tmp/fm-lab-sm.Sr8Uck
+spawn-old-exit=0
+bash-5.3$
+## worker pane fm-sm-new
+bash-5.3$ export GOTMPDIR=/tmp/fm-sm-new/gotmp
+bash-5.3$ export COMPACT_ADVISER_DISABLE=1
+bash-5.3$ export FM_HOME='/tmp/fm-lab-sm.mLCtui'
+bash-5.3$ . '/tmp/fm-sm-new+ae9d20138d01be2210b80a74453b5e4272a8bb031e711b19d7318022e07d54fd/launch.s1796991965.680398.12422.sh'
+probe pid 682596 GIT_OPTIONAL_LOCKS=0
+## /proc/682596/environ (worker process, now exec'd sleep) GIT_OPTIONAL_LOCKS entry:
+GIT_OPTIONAL_LOCKS=0
+## worker pane fm-sm-old
+bash-5.3$ export GOTMPDIR=/tmp/fm-sm-old/gotmp
+bash-5.3$ export COMPACT_ADVISER_DISABLE=1
+bash-5.3$ export FM_HOME='/tmp/fm-lab-sm.Sr8Uck'
+bash-5.3$ . '/tmp/fm-sm-old+ae9d20138d01be2210b80a74453b5e4272a8bb031e711b19d7318022e07d54fd/launch.s1796991967.682610.19425.sh'
+probe pid 685108 GIT_OPTIONAL_LOCKS=unset
+## /proc/685108/environ (worker process, now exec'd sleep) GIT_OPTIONAL_LOCKS entry:
+(absent)

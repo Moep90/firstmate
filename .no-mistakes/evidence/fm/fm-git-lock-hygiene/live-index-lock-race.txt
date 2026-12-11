@@ -1,0 +1,6 @@
+# Concurrency check in the live sm-new worker copy (lab). Background loop: touch 30 tracked files then git status. Foreground: 150 x (git add + git commit), the worker's own writes.
+worker pid=682596 environ: GIT_OPTIONAL_LOCKS=0
+status-loop GIT_OPTIONAL_LOCKS=unset: worker add/commit failures=24 of 150, index.lock errors=24
+On branch main
+nothing to commit, working tree clean
+status-loop GIT_OPTIONAL_LOCKS=0: worker add/commit failures=0 of 150, index.lock errors=0
