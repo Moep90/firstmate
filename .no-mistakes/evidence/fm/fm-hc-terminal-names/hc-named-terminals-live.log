@@ -1,0 +1,25 @@
+lab core session fm-hclab-names-973380-5439 ready (server pid 973487)
+=== S1: plain task id fm-hc-terminal-names-ab12 ===
+address=t1
+{"address":"t1","name":"fm-hc-terminal-names-ab12","labels":{"firstmate.home":"firstmate-5e16a863","firstmate.task":"fm-hc-terminal-names-ab12","herdr.space":"fm-firstmate-5e16a863","herdr.tab":"firstmate-5e16a863-fm-hc-terminal-names-ab12"}}
+{"address":"t1","name":"fm-hc-terminal-names-ab12"}
+S1 PASS
+=== S2: label needing sanitising fm-Fix.Login_Bug-with-a-very-long-description ===
+{"address":"t2","name":"fm-fix-login_bug-with-a-very-lon","labels":{"firstmate.home":"firstmate-5e16a863","firstmate.task":"fm-Fix.Login_Bug-with-a-very-long-description","herdr.space":"fm-firstmate-5e16a863","herdr.tab":"firstmate-5e16a863-fm-Fix.Login_Bug-with-a-very-long-description"}}
+S2 PASS
+=== S3: home B creates the same task id while home A's terminal holds the name ===
+-- raw hc refusal for a taken name:
+{"error":{"hint":"pick another name, or kill the one holding it","kind":"name_taken","message":"a live terminal is already named \"fm-hc-terminal-names-ab12\""}}
+homeB address=t3
+{"address":"t3","name":null,"labels":{"firstmate.home":"2ndmate-sm1-5e16a863","firstmate.task":"fm-hc-terminal-names-ab12","herdr.space":"fm-2ndmate-sm1-5e16a863","herdr.tab":"2ndmate-sm1-5e16a863-fm-hc-terminal-names-ab12"}}
+S3 PASS (homeB terminals for task: 1)
+=== S4: same home re-create still refused as duplicate ===
+error: hc terminal for fm-hc-terminal-names-ab12 already exists in session 'fm-hclab-names-973380-5439'
+S4 PASS
+=== hc ls table (what the captain sees) ===
+      NAME                              AGENT  WHERE  STATUS
+○ t1  fm-hc-terminal-names-ab12         bash   work   running
+○ t2  fm-fix-login_bug-with-a-very-lon  bash   work   running
+○ t3                                    bash   work   running
+FM_LIVE_COMPLETE
+exit=0
