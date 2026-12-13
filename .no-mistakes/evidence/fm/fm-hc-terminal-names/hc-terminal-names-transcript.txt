@@ -1,0 +1,88 @@
+lab core session fm-hclab-names ready
+## 1 before: base commit 595f44046
+$ fm-spawn.sh fix-login-k3 [base code, homeBase]
+spawned fix-login-k3 harness=sleep kind=scout window=fm-hclab-names:t1 worktree=$LAB/pool/.treehouse/demo-826382/1/demo
+exit=0
+$ hc ls --table
+      AGENT  WHERE  STATUS
+○ t1  bash   demo   running
+
+## 2 after: branch code
+$ fm-spawn.sh fix-login-k3 [branch code, homeA]
+spawned fix-login-k3 harness=sleep kind=scout window=fm-hclab-names:t2 worktree=$LAB/pool/.treehouse/demo-fbd242/1/demo
+exit=0
+$ fm-spawn.sh write-docs-p7 [branch code, homeA]
+spawned write-docs-p7 harness=sleep kind=scout window=fm-hclab-names:t3 worktree=$LAB/pool/.treehouse/demo-fbd242/2/demo
+exit=0
+$ hc ls --table
+      NAME              AGENT  WHERE  STATUS
+○ t1                    bash   demo   running
+○ t2  fm-fix-login-k3   bash   demo   running
+○ t3  fm-write-docs-p7  bash   demo   running
+$ hc read fm-write-docs-p7 (by name)
+export FM_TASK_ID=write-docs-p7
+
+## 3 id outside hc's alphabet and longer than 32
+$ fm-spawn.sh Fix.Bug_42-abcdefghijklmnopqrstuvwxyz-one [branch code, homeA]
+spawned Fix.Bug_42-abcdefghijklmnopqrstuvwxyz-one harness=sleep kind=scout window=fm-hclab-names:t4 worktree=$LAB/pool/.treehouse/demo-fbd242/3/demo
+exit=0
+$ hc ls --table
+      NAME                              AGENT  WHERE  STATUS
+○ t1                                    bash   demo   running
+○ t2  fm-fix-login-k3                   bash   demo   running
+○ t3  fm-write-docs-p7                  bash   demo   running
+○ t4  fm-fix-bug_42-abcdefghijklmnopqr  bash   demo   running
+
+## 4 second long id with the same first 32 characters
+$ fm-spawn.sh Fix.Bug_42-abcdefghijklmnopqrstuvwxyz-two [branch code, homeA]
+spawned Fix.Bug_42-abcdefghijklmnopqrstuvwxyz-two harness=sleep kind=scout window=fm-hclab-names:t5 worktree=$LAB/pool/.treehouse/demo-fbd242/4/demo
+exit=0
+
+## 5 same task id in another installation
+$ fm-spawn.sh write-docs-p7 [branch2 code, homeB]
+spawned write-docs-p7 harness=sleep kind=scout window=fm-hclab-names:t6 worktree=$LAB/pool/.treehouse/demo-d7d414/1/demo
+exit=0
+$ hc ls --table
+      NAME                              AGENT  WHERE  STATUS
+○ t1                                    bash   demo   running
+○ t2  fm-fix-login-k3                   bash   demo   running
+○ t3  fm-write-docs-p7                  bash   demo   running
+○ t4  fm-fix-bug_42-abcdefghijklmnopqr  bash   demo   running
+○ t5                                    bash   demo   running
+○ t6                                    bash   demo   running
+address name task home
+t1	(unnamed)	fm-fix-login-k3	firstmate-ae7595dc
+t2	fm-fix-login-k3	fm-fix-login-k3	firstmate-eaab7395
+t3	fm-write-docs-p7	fm-write-docs-p7	firstmate-eaab7395
+t4	fm-fix-bug_42-abcdefghijklmnopqr	fm-Fix.Bug_42-abcdefghijklmnopqrstuvwxyz-one	firstmate-eaab7395
+t5	(unnamed)	fm-Fix.Bug_42-abcdefghijklmnopqrstuvwxyz-two	firstmate-eaab7395
+t6	(unnamed)	fm-write-docs-p7	firstmate-089066ae
+
+## 6 same task again in the same home
+error: hc terminal for fm-write-docs-p7 already exists in session 'fm-hclab-names'
+adapter create_task exit=1
+$ fm-spawn.sh write-docs-p7 [branch code, homeA]
+error: $LAB/homeA/data/write-docs-p7/brief.md already exists
+error: hc terminal for fm-write-docs-p7 already exists in session 'fm-hclab-names'
+exit=1
+terminals before=6 after=6
+
+## 7 real hc creates the terminal, then its run call reports failure
+$ fm-spawn.sh lost-reply-x1 [branch code, homeA]
+spawned lost-reply-x1 harness=sleep kind=scout window=fm-hclab-names:t7 worktree=$LAB/pool/.treehouse/demo-fbd242/5/demo
+exit=0
+run calls: 1  terminals for task: 1
+$ hc ls --table
+      NAME                              AGENT  WHERE  STATUS
+○ t1                                    bash   demo   running
+○ t2  fm-fix-login-k3                   bash   demo   running
+○ t3  fm-write-docs-p7                  bash   demo   running
+○ t4  fm-fix-bug_42-abcdefghijklmnopqr  bash   demo   running
+○ t5                                    bash   demo   running
+○ t6                                    bash   demo   running
+○ t7  fm-lost-reply-x1                  bash   demo   running
+
+## 8 hc refuses both runs (missing cwd)
+error: hc run failed for fm-no-cwd: {"error":{"hint":"check the program name and cwd","kind":"spawn_failed","message":"cannot start \"/bin/bash\": No such file or directory (os error 2)"}}
+adapter create_task exit=1
+terminals before=7 after=7
