@@ -1,0 +1,6 @@
+https://gitlab.com/group/project/-/merge_requests/1 -> provider=gitlab host=gitlab.com path=group/project number=1
+https://gitlab.example.co.uk/g/sub/p/-/merge_requests/7 -> provider=gitlab host=gitlab.example.co.uk path=g/sub/p number=7
+https://git.example.org:8443/g/p/-/merge_requests/5 -> provider=gitlab host=git.example.org:8443 path=g/p number=5
+https://git.example.org:65535/g/p/-/merge_requests/5 -> provider=gitlab host=git.example.org:65535 path=g/p number=5
+https://github.com/o/r/pull/3 -> provider=github host=github.com path=o/r number=3
+https://gitlab.com:443/g/p/-/merge_requests/1 -> refused

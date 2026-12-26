@@ -1,0 +1,4 @@
+## control: same poll body, portless host 'localhost' (glab config maps it to API localhost:40839)
+merged
+exit=0
+REQ /api/v4/projects/g%2Fp/merge_requests/5 host=localhost:40839

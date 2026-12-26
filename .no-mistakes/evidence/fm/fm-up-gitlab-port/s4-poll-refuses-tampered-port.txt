@@ -1,0 +1,8 @@
+=== S4: armed poll refuses a tampered sidecar host:port (MR is merged on the fake instance)
+host=localhost:08443 exit=0 out=[] requests_to_8443=0
+host=localhost:8443x exit=0 out=[] requests_to_8443=0
+host=localhost:443 exit=0 out=[] requests_to_8443=0
+host=localhost:0 exit=0 out=[] requests_to_8443=0
+host=localhost:65536 exit=0 out=[] requests_to_8443=0
+host=localhost: exit=0 out=[] requests_to_8443=0
+control host=localhost:8443 exit=0 out=[merged] requests_to_8443=1

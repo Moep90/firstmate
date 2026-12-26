@@ -1,0 +1,9 @@
+MR is merged on the fake GitLab; each sidecar below is rewritten to a host the URL parser refuses.
+host=localhost:443 exit=0 output='' forge-requests=0
+host=localhost:0 exit=0 output='' forge-requests=0
+host=localhost:018443 exit=0 output='' forge-requests=0
+host=localhost:65536 exit=0 output='' forge-requests=0
+host=localhost: exit=0 output='' forge-requests=0
+host=localhost:18a43 exit=0 output='' forge-requests=0
+host=localhost:18443:1 exit=0 output='' forge-requests=0
+control host=localhost:18443 exit=0 output='merged' forge-requests=1

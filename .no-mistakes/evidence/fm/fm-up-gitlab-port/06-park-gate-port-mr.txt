@@ -1,0 +1,11 @@
+$ bin/fm-park.sh gate task-a   (pr=https://localhost:18443/g/p/-/merge_requests/5, real glab 1.140.0)
+fm-park: could not read the PR for task-a from its forge
+exit=1 forge-requests=0
+
+$ glab api --hostname localhost:18443 projects/g%2Fp/merge_requests/5
+   ERROR
+  error parsing --hostname: invalid hostname.
+exit=1
+
+$ GITLAB_HOST=localhost:18443 glab api projects/g%2Fp/merge_requests/5 | head -c 60
+{"id": 1005, "iid": 5, "project_id": 42, "title": "t", "stat

@@ -1,0 +1,16 @@
+=== S3: fm-pr-check.sh refuses MR URLs with an invalid or default port
+$ fm-pr-check.sh task-r1 https://localhost:443/g/p/-/merge_requests/5
+error: invalid PR check request
+exit=2 armed_files=0 pr_line=0
+$ fm-pr-check.sh task-r2 https://localhost:0/g/p/-/merge_requests/5
+error: invalid PR check request
+exit=2 armed_files=0 pr_line=0
+$ fm-pr-check.sh task-r3 https://localhost:65536/g/p/-/merge_requests/5
+error: invalid PR check request
+exit=2 armed_files=0 pr_line=0
+$ fm-pr-check.sh task-r4 https://localhost:/g/p/-/merge_requests/5
+error: invalid PR check request
+exit=2 armed_files=0 pr_line=0
+$ fm-pr-check.sh task-r5 https://localhost:08443/g/p/-/merge_requests/5
+error: invalid PR check request
+exit=2 armed_files=0 pr_line=0

@@ -1,0 +1,13 @@
+$ bin/fm-pr-check.sh lane https://localhost:18443/g/p/-/merge_requests/5   (real glab 1.140.0, fake GitLab on localhost:18443)
+armed: state/lane.check.sh
+exit=0
+--- state/lane.pr-poll:
+gitlab
+https://localhost:18443/g/p/-/merge_requests/5
+localhost:18443
+g/p
+5
+--- pr= in meta:
+project=$SCRATCH/project
+pr=https://localhost:18443/g/p/-/merge_requests/5
+--- requests to fake GitLab:

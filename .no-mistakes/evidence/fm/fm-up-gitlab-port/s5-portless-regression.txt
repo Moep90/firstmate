@@ -1,0 +1,11 @@
+=== S5: portless GitLab MR URL still registers with a bare host
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+armed: state/task-p.check.sh
+exit=0
+--- sidecar
+gitlab
+https://gitlab.example.org/g/p/-/merge_requests/7
+gitlab.example.org
+g/p
+7
+pr=https://gitlab.example.org/g/p/-/merge_requests/7

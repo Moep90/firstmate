@@ -1,0 +1,3 @@
+## armed poll run against fake GitLab on localhost:40839 reporting state=merged
+exit=0
+## fake GitLab request log

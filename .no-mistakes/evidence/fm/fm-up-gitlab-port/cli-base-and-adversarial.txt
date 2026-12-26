@@ -1,0 +1,27 @@
+## BASE ed7ea46a bin/fm-pr-check.sh task-b https://git.example.org:8443/g/p/-/merge_requests/5
+error: invalid PR check request
+exit=2
+## FIX bin/fm-pr-check.sh task-b https://gitlab.com:443/g/p/-/merge_requests/1
+error: invalid PR check request
+exit=2
+## FIX bin/fm-pr-check.sh task-b https://gitlab.com:65536/g/p/-/merge_requests/1
+error: invalid PR check request
+exit=2
+## FIX bin/fm-pr-check.sh task-b https://gitlab.com:0/g/p/-/merge_requests/1
+error: invalid PR check request
+exit=2
+## FIX bin/fm-pr-check.sh task-b https://gitlab.com:/g/p/-/merge_requests/1
+error: invalid PR check request
+exit=2
+## FIX bin/fm-pr-check.sh task-b https://gitlab.com:08443/g/p/-/merge_requests/1
+error: invalid PR check request
+exit=2
+## FIX bin/fm-pr-check.sh task-b https://github.com:8443/o/r/pull/1
+error: invalid PR check request
+exit=2
+## FIX boundary: port 65535 accepted by parser
+host=git.example.org:65535 path=g/p n=5
+## task-b meta after (no pr= expected)
+kind=ship
+mode=no-mistakes
+worktree=/tmp/fm-port-test.Q4fUmJ/wt

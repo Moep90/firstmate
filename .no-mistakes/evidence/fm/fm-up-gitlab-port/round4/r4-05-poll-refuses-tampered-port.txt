@@ -1,0 +1,7 @@
+tampered host=localhost:443 [MR merged on forge] -> output=<silent> exit=0 forge-requests=0
+tampered host=localhost:08443 [MR merged on forge] -> output=<silent> exit=0 forge-requests=0
+tampered host=localhost:65536 [MR merged on forge] -> output=<silent> exit=0 forge-requests=0
+tampered host=localhost: [MR merged on forge] -> output=<silent> exit=0 forge-requests=0
+tampered host=localhost:84a3 [MR merged on forge] -> output=<silent> exit=0 forge-requests=0
+tampered host=localhost:0 [MR merged on forge] -> output=<silent> exit=0 forge-requests=0
+restored host=localhost:18443 [MR merged] -> output=merged forge-requests=1

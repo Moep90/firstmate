@@ -1,0 +1,19 @@
+== change (781d9d12) ==
+$ bin/fm-park.sh gate lane   [MR draft=false, pipeline=success]
+clean head=678924f5ab3cc1111d6a21ce5b106d07cd1bd7a7
+exit=0  forge-requests=2
+  GET localhost:18443 /api/v4/projects/g%2Fp/merge_requests/5
+  GET localhost:18443 /api/v4/projects/g%2Fp/merge_requests/5/discussions?per_page=100
+$ bin/fm-park.sh gate lane   [MR draft=true, pipeline=success]
+unclean: the PR is a draft
+exit=3  forge-requests=2
+  GET localhost:18443 /api/v4/projects/g%2Fp/merge_requests/5
+  GET localhost:18443 /api/v4/projects/g%2Fp/merge_requests/5/discussions?per_page=100
+== control: base ed7ea46a fm-park.sh (same lab, same URL) ==
+$ base/bin/fm-park.sh gate lane   [MR draft=false, pipeline=success]
+fm-park: could not read the PR for lane from its forge
+exit=1  forge-requests=0
+== control: ab4da7f6 fm-park.sh (URL parser + poll fixed, park still --hostname) ==
+$ pre/bin/fm-park.sh gate lane
+fm-park: could not read the PR for lane from its forge
+exit=1  forge-requests=0

@@ -1,0 +1,11 @@
+(glab host 'localhost' mapped to the fake API at localhost:18443 in an isolated GLAB_CONFIG_DIR)
+$ bin/fm-pr-check.sh plain https://localhost/g/p/-/merge_requests/5 -> armed earlier; sidecar host line: localhost
+$ [MR merged] bash state/plain.check.sh -> merged (requests=1)
+$ bin/fm-park.sh gate plain
+clean head=678924f5ab3cc1111d6a21ce5b106d07cd1bd7a7
+exit=0 requests=2
+  GET localhost:18443 /api/v4/projects/g%2Fp/merge_requests/5
+  GET localhost:18443 /api/v4/projects/g%2Fp/merge_requests/5/discussions?per_page=100
+-- recheck port lane after config rewrite:
+clean head=678924f5ab3cc1111d6a21ce5b106d07cd1bd7a7
+exit=0

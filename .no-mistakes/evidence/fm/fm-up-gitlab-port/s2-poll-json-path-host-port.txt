@@ -1,0 +1,4 @@
+=== S2: degraded-watch enabled (JSON read path), MR merged
+exit=0 out=[merged]
+--- requests
+/api/v4/projects/g%2Fp/merge_requests/5?include_diverged_commits_count=true&include_rebase_in_progress=true&render_html=true

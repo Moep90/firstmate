@@ -1,0 +1,4 @@
+7:ok - gitlab gate reads a merge request whose URL carries a non-default port
+pre-existing at base ed7ea46a and at change:
+not ok - pending-hang: the tick did not save the lane it never reached
+not ok - pending-hang: the tick did not save the lane it never reached

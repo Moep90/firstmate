@@ -1,0 +1,14 @@
+$ bin/fm-pr-check.sh task-a https://localhost:18443/g/p/-/merge_requests/5
+armed: state/task-a.check.sh
+exit=0
+--- state/task-a.pr-poll (sidecar):
+gitlab
+https://localhost:18443/g/p/-/merge_requests/5
+localhost:18443
+g/p
+5
+--- requests to fake GitLab during registration:
+  GET localhost:18443 /api/v4/projects/g%2Fp/merge_requests/5?include_diverged_commits_count=true&include_rebase_in_progress=true&render_html=true
+  GET localhost:18443 /api/v4/projects/g%2Fp/merge_trains/merge_requests/5
+  GET localhost:18443 /api/v4/projects/g%2Fp/merge_trains
+  GET localhost:18443 /api/v4/projects/g%2Fp/merge_requests/5

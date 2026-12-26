@@ -1,0 +1,10 @@
+## bash -x ./task-a.check.sh (armed poll for host localhost:40839), last trace lines
++ case "$number" in
++ case "$number" in
++ case "$provider" in
++ '[' 15 -ge 1 ']'
++ '[' 15 -le 253 ']'
++ '[' localhost:40839 '!=' github.com ']'
++ case "$host" in
++ exit 0
+## fake GitLab request log (empty = glab never called)

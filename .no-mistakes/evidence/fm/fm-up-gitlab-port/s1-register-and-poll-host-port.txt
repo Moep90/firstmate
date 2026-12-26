@@ -1,0 +1,35 @@
+$ fm-pr-check.sh task-a https://localhost:8443/g/p/-/merge_requests/5
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the guarded operation WILL still run.
+●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+armed: state/task-a.check.sh
+exit=0
+--- state/task-a.meta
+window=firstmate:fm-task-a
+endpoint_task_id=task-a
+worktree=/tmp/fm-glport.bdHz1q/wt
+project=/tmp/fm-glport.bdHz1q/project
+kind=ship
+mode=no-mistakes
+pr=https://localhost:8443/g/p/-/merge_requests/5
+--- state/task-a.pr-poll (sidecar)
+gitlab
+https://localhost:8443/g/p/-/merge_requests/5
+localhost:8443
+g/p
+5
+--- published check
+-rwx------. 1 danny danny   313 Dec 26 07:23 contributions.check.sh
+-rw-------. 1 danny danny    84 Dec 26 07:23 contributions.check-trust
+-rw-------. 1 danny danny 27523 Dec 26 07:23 task-a.check.sh
+--- poll run while MR opened
+exit=0 out=[]
+--- poll run after MR merged
+exit=0 out=[merged]
+--- requests seen by fake GitLab on :8443
+/api/v4/projects/g%2Fp/merge_requests/5
+/api/v4/projects/g%2Fp/merge_requests/5

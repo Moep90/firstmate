@@ -1,0 +1,18 @@
+$ bin/fm-pr-check.sh bad https://localhost:443/g/p/-/merge_requests/5
+error: invalid PR check request
+exit=2 armed=no pr-recorded=0
+$ bin/fm-pr-check.sh bad https://localhost:0/g/p/-/merge_requests/5
+error: invalid PR check request
+exit=2 armed=no pr-recorded=0
+$ bin/fm-pr-check.sh bad https://localhost:08443/g/p/-/merge_requests/5
+error: invalid PR check request
+exit=2 armed=no pr-recorded=0
+$ bin/fm-pr-check.sh bad https://localhost:65536/g/p/-/merge_requests/5
+error: invalid PR check request
+exit=2 armed=no pr-recorded=0
+$ bin/fm-pr-check.sh bad https://localhost:99999/g/p/-/merge_requests/5
+error: invalid PR check request
+exit=2 armed=no pr-recorded=0
+$ bin/fm-pr-check.sh bad https://localhost:/g/p/-/merge_requests/5
+error: invalid PR check request
+exit=2 armed=no pr-recorded=0

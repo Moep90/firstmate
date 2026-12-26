@@ -1,0 +1,18 @@
+$ bin/fm-pr-check.sh task-a https://localhost:443/g/p/-/merge_requests/5
+error: invalid PR check request
+exit=2 armed=no forge-requests=0
+$ bin/fm-pr-check.sh task-a https://localhost:0/g/p/-/merge_requests/5
+error: invalid PR check request
+exit=2 armed=no forge-requests=0
+$ bin/fm-pr-check.sh task-a https://localhost:65536/g/p/-/merge_requests/5
+error: invalid PR check request
+exit=2 armed=no forge-requests=0
+$ bin/fm-pr-check.sh task-a https://localhost:/g/p/-/merge_requests/5
+error: invalid PR check request
+exit=2 armed=no forge-requests=0
+$ bin/fm-pr-check.sh task-a https://localhost:018443/g/p/-/merge_requests/5
+error: invalid PR check request
+exit=2 armed=no forge-requests=0
+$ bin/fm-pr-check.sh task-a https://localhost:18443:1/g/p/-/merge_requests/5
+error: invalid PR check request
+exit=2 armed=no forge-requests=0
