@@ -1,0 +1,3 @@
+fs: btrfs (/var/tmp)
+stat st_dev=41 major:minor=00:29 ino=306616509
+/proc/locks: 24: FLOCK ADVISORY WRITE 2472197 00:27:306616509

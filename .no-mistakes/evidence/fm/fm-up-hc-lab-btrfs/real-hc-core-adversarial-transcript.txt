@@ -1,0 +1,10 @@
+## adversarial: fixed script, foreign write into the recognized live session
+provision exit=0
+fleet-live.txt: [2605561 $BT/fleet/state/herdr-core/fleetx]
+fm-hc-lab: FLEET-STATE TRIPWIRE FAILED: real herdr-core state changed during lab work
+fm-hc-lab: before: 7 files; after: 9 files
+6a7,8
+> $BT/fleet/state/herdr-core/fleetx/intruder.txt 306673799 1798612602 2
+> $BT/fleet/state/herdr-core/fleetx/screens/t1.snap 306674279 1798612602 1460
+8c10
+teardown exit=1; lab dir kept as evidence: yes

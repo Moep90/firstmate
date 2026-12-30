@@ -1,0 +1,23 @@
+# Real herdr-core 0.1.23 'fleet' core in isolated XDG dirs on btrfs ($BT under /var/tmp)
+stat core.lock: dev=41 (0:41) ino=306632803
+/proc/locks:    FLOCK WRITE pid=2605561 00:27:306632803
+
+## fixed fm-hc-lab.sh
+lab core session fm-hclab-r2fixed ready (server pid 2640014)
+provision exit=0
+fleet-live.txt: [2605561 $BT/fleet/state/herdr-core/fleetx]
+real fleet core ran a terminal (its own terminals.json rewrite), exit=0
+teardown exit=0
+
+## base fm-hc-lab.sh
+lab core session fm-hclab-r2base ready (server pid 2641875)
+provision exit=0
+fleet-live.txt: []
+real fleet core ran a terminal (its own terminals.json rewrite), exit=0
+fm-hc-lab: FLEET-STATE TRIPWIRE FAILED: real herdr-core state changed during lab work
+fm-hc-lab: before: 7 files; after: 7 files
+8c8
+< $BT/fleet/state/herdr-core/fleetx/terminals.json 306656268 1798612588 3181
+---
+> $BT/fleet/state/herdr-core/fleetx/terminals.json 306658657 1798612590 4287
+teardown exit=1

@@ -1,0 +1,25 @@
+# tests/fm-hc-lab.test.sh matrix. fixed-tmpfs/fixed-btrfs: new test + fixed script, TMPDIR on tmpfs / real btrfs.
+# base-tmpfs: new test + base script. base-btrfs: base test (no fakes) + base script on real btrfs.
+# fixbase-btrfs: base test (no fakes) + fixed script on real btrfs. mutant: new test + fixed script with fd check reduced to inode.
+
+=== fixed-tmpfs
+ok - private roots, exclusive sessions, and fail-closed tripwire
+ok - live sessions keep their own terminals.json; every other write still trips
+FM_TEST_END 2026-12-30T06:34:52Z tests/fm-hc-lab.test.sh exit=0 duration_ms=5964 gate_skip=false
+=== fixed-btrfs
+ok - private roots, exclusive sessions, and fail-closed tripwire
+ok - live sessions keep their own terminals.json; every other write still trips
+FM_TEST_END 2026-12-30T06:34:58Z tests/fm-hc-lab.test.sh exit=0 duration_ms=6173 gate_skip=false
+=== base-tmpfs
+ok - private roots, exclusive sessions, and fail-closed tripwire
+not ok - device-mismatched live core must be recognized
+=== base-btrfs
+ok - private roots, exclusive sessions, and fail-closed tripwire
+fm-hc-lab: FLEET-STATE TRIPWIRE FAILED: real herdr-core state changed during lab work
+not ok - a live session's own terminals.json rewrite tripped teardown
+=== fixbase-btrfs
+ok - private roots, exclusive sessions, and fail-closed tripwire
+ok - live sessions keep their own terminals.json; every other write still trips
+=== mutant (fd identity by inode only), new test
+ok - private roots, exclusive sessions, and fail-closed tripwire
+not ok - foreign fd with same inode must not prove liveness
